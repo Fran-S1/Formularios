@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: #000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo animado de estrellas */
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(2px 2px at 70% 40%, white, transparent);
+    background-size: 200px 200px, 300px 300px, 250px 250px, 400px 400px, 350px 350px, 150px 150px, 180px 180px;
+    animation: stars 60s linear infinite;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(145deg, #1a0033, #0d001a);
+    border: 4px solid #ff00ff;
+    box-shadow: 
+        0 0 20px #ff00ff,
+        0 0 40px #ff00ff,
+        inset 0 0 20px rgba(255, 0, 255, 0.1);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff, inset 0 0 20px rgba(255, 0, 255, 0.1); }
+    to { box-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff, inset 0 0 30px rgba(255, 0, 255, 0.2); }
+}
+
+.title {
+    text-align: center;
+    color: #00ffff;
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        2px 2px 0 #ff00ff;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.subtitle {
+    text-align: center;
+    color: #ffff00;
+    font-size: 10px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 5px #ffff00;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #00ff00;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    border: 3px solid #00ff00;
+    color: #00ff00;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    border-radius: 5px;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 0, 0.5),
+        inset 0 0 10px rgba(0, 255, 0, 0.1);
+    transition: all 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ffff00;
+    box-shadow: 
+        0 0 20px rgba(255, 255, 0, 0.8),
+        inset 0 0 10px rgba(255, 255, 0, 0.2);
+    color: #ffff00;
+}
+
+input::placeholder {
+    color: #006600;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(145deg, #ff00ff, #cc00cc);
+    border: 3px solid #ff00ff;
+    color: #fff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    transition: all 0.3s;
+    text-shadow: 2px 2px 0 #000;
+}
+
+button:hover {
+    background: linear-gradient(145deg, #ffff00, #cccc00);
+    border-color: #ffff00;
+    box-shadow: 0 0 30px rgba(255, 255, 0, 0.8);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.score {
+    text-align: center;
+    color: #ff0000;
+    font-size: 10px;
+    margin-top: 20px;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+.pixel-corners {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+.corner-tl { top: -3px; left: -3px; }
+.corner-tr { top: -3px; right: -3px; }
+.corner-bl { bottom: -3px; left: -3px; }
+.corner-br { bottom: -3px; right: -3px; }
+
+@media (max-width: 600px) {
+    .title { font-size: 18px; }
+    .subtitle { font-size: 8px; }
+    label { font-size: 10px; }
+    input { font-size: 12px; padding: 12px; }
+    button { font-size: 12px; padding: 12px; }
+}

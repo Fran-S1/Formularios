@@ -1,11 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Player Login - Retro Arcade</title>
+    <link rel="stylesheet" href="git.css">
 </head>
 <body>
+    <div class="container">
+        <div class="pixel-corners corner-tl"></div>
+        <div class="pixel-corners corner-tr"></div>
+        <div class="pixel-corners corner-bl"></div>
+        <div class="pixel-corners corner-br"></div>
+        
+        <h1 class="title">PLAYER SELECT</h1>
+        <p class="subtitle">INSERT YOUR DATA TO CONTINUE</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">PLAYER NAME:</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="ENTER NAME" 
+                    required
+                    autocomplete="username"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="password">SECRET CODE:</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="****" 
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+            
+            <div class="button-container">
+                <button type="submit">ENVIAR</button>
+            </div>
+        </form>
+        
+        <p class="score">HIGH SCORE: 999999</p>
+    </div>
     
+    <script src="script.js"></script>
 </body>
 </html>
